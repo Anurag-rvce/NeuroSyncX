@@ -57,6 +57,21 @@ body {
   z-index: 0;
 }
 
+/* Subtle Y2K holographic scanline overlay */
+.bg-scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 240, 255, 0.025) 3px,
+    rgba(0, 240, 255, 0.025) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
 .bg-orb {
   position: fixed;
   border-radius: 50%;
@@ -124,6 +139,28 @@ body {
   display: flex;
   align-items: center;
   gap: 16px;
+  min-width: 0;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tech-chip {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: #e2e8f0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(148, 163, 184, 0.06));
+  border: 1px solid rgba(226, 232, 240, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  white-space: nowrap;
 }
 
 .brand-emblem {
@@ -176,8 +213,9 @@ body {
 
 .hud-telemetry {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .telemetry-pill {
@@ -280,6 +318,7 @@ body {
 
 .panel-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
@@ -287,12 +326,24 @@ body {
 }
 
 .panel-kicker {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--neon-cyan);
   margin-bottom: 4px;
+}
+
+.panel-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
+  transform: rotate(45deg);
 }
 
 .panel-title {
@@ -353,6 +404,7 @@ body {
 }
 
 .preset-btn {
+  min-height: 40px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
@@ -398,6 +450,33 @@ body {
   fill: none;
   stroke: rgba(148, 163, 184, 0.14);
   stroke-width: 10;
+}
+
+.ring-reticle {
+  fill: none;
+  stroke: rgba(0, 240, 255, 0.22);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 8;
+  transform-origin: 110px 110px;
+  transition: stroke var(--transition-smooth);
+}
+
+.focus-zone.is-syncing .ring-reticle {
+  stroke: rgba(0, 240, 255, 0.5);
+  animation: reticleSpin 24s linear infinite;
+}
+
+.focus-zone.is-syncing .timer-ring {
+  filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.48));
+}
+
+@keyframes reticleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .ring-progress {
@@ -449,6 +528,7 @@ body {
 .btn {
   position: relative;
   overflow: hidden;
+  min-height: 42px;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   font-family: var(--font-body);
@@ -458,6 +538,30 @@ body {
   padding: 11px 20px;
   cursor: pointer;
   transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), background var(--transition-smooth), opacity var(--transition-smooth);
+}
+
+/* Specular Y2K chrome sweep on primary/accent buttons */
+.btn-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.42) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover:not(:disabled) .btn-glow {
+  transform: translateX(120%);
+}
+
+.btn:focus-visible,
+.preset-btn:focus-visible,
+.filter-tab:focus-visible,
+.text-action-btn:focus-visible,
+.task-toggle:focus-visible,
+.delete-btn:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
 }
 
 .btn:active:not(:disabled) {
@@ -540,11 +644,13 @@ body {
 
 .input-wrapper {
   flex: 1;
+  min-width: 0;
 }
 
 .task-input {
   width: 100%;
-  padding: 12px 15px;
+  min-height: 44px;
+  padding: 11px 15px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: rgba(4, 7, 18, 0.72);
@@ -583,35 +689,48 @@ body {
 }
 
 .filter-tab {
+  min-height: 40px;
   background: transparent;
   border: none;
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  padding: 6px 12px;
+  padding: 6px 14px;
   border-radius: 7px;
   cursor: pointer;
   transition: all var(--transition-smooth);
 }
 
+.filter-tab:hover:not(.active) {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
 .filter-tab.active {
   background: rgba(0, 240, 255, 0.16);
   color: var(--neon-cyan);
+  box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.28);
 }
 
 .text-action-btn {
-  background: transparent;
-  border: none;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid transparent;
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: color var(--transition-smooth);
+  transition: color var(--transition-smooth), border-color var(--transition-smooth), background var(--transition-smooth);
 }
 
 .text-action-btn:hover {
   color: var(--neon-rose);
+  border-color: rgba(244, 63, 94, 0.3);
+  background: rgba(244, 63, 94, 0.08);
 }
 
 .progress-track {
@@ -640,14 +759,21 @@ body {
   max-height: 360px;
   overflow-y: auto;
   padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 240, 255, 0.35) rgba(255, 255, 255, 0.04);
 }
 
 .task-list::-webkit-scrollbar {
   width: 6px;
 }
 
+.task-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+}
+
 .task-list::-webkit-scrollbar-thumb {
-  background: rgba(0, 240, 255, 0.25);
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.45), rgba(168, 85, 247, 0.45));
   border-radius: 999px;
 }
 
@@ -693,19 +819,24 @@ body {
 }
 
 .task-toggle {
-  width: 22px;
-  height: 22px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
-  border-radius: 6px;
+  border-radius: 10px;
   border: 1.5px solid var(--neon-cyan);
-  background: transparent;
+  background: rgba(0, 240, 255, 0.05);
   color: #030712;
   display: grid;
   place-items: center;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 800;
   transition: all var(--transition-smooth);
+}
+
+.task-toggle:hover {
+  background: rgba(0, 240, 255, 0.14);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
 }
 
 .task-item.completed .task-toggle {
@@ -750,12 +881,13 @@ body {
 }
 
 .delete-btn {
+  min-height: 40px;
   background: rgba(244, 63, 94, 0.1);
   border: 1px solid rgba(244, 63, 94, 0.25);
   color: #fda4af;
   border-radius: 8px;
-  padding: 5px 9px;
-  font-size: 0.78rem;
+  padding: 6px 12px;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-smooth);
@@ -805,11 +937,12 @@ body {
 
 @media (max-width: 560px) {
   .app-shell {
-    padding: 16px 14px 32px;
+    padding: 16px 12px 32px;
   }
 
   .hud-header {
     padding: 16px;
+    gap: 14px;
   }
 
   .hud-telemetry {
@@ -818,7 +951,7 @@ body {
   }
 
   .holo-panel {
-    padding: 20px 16px;
+    padding: 20px 14px;
   }
 
   .preset-bar {
@@ -829,11 +962,64 @@ body {
     flex-direction: column;
   }
 
+  .task-input {
+    font-size: 16px;
+  }
+
   .btn-accent {
     width: 100%;
   }
 
   .task-state-tag {
     display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .timer-stage {
+    width: 200px;
+    height: 200px;
+  }
+
+  .timer-digits {
+    font-size: 2.25rem;
+  }
+
+  .timer-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #startFocusBtn {
+    grid-column: 1 / -1;
+  }
+
+  .task-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-tabs {
+    width: 100%;
+  }
+
+  .filter-tab {
+    flex: 1;
+    text-align: center;
+    padding: 6px 8px;
+  }
+
+  .text-action-btn {
+    align-self: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

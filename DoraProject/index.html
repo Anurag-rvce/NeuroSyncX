@@ -16,6 +16,7 @@
 <body>
   <!-- Ambient 22nd-century holographic background layers -->
   <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-scanlines" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-purple" aria-hidden="true"></div>
 
@@ -27,7 +28,10 @@
           <span class="emblem-core"></span>
         </div>
         <div>
-          <h1 class="brand-title">NeuroSync X</h1>
+          <div class="brand-title-row">
+            <h1 class="brand-title">NeuroSync X</h1>
+            <span class="tech-chip" aria-hidden="true">OS v22.4</span>
+          </div>
           <p class="brand-tagline">Your Future. Your Control.</p>
         </div>
       </div>
@@ -75,6 +79,7 @@
               </linearGradient>
             </defs>
             <circle class="ring-track" cx="110" cy="110" r="96" />
+            <circle class="ring-reticle" cx="110" cy="110" r="82" />
             <circle
               id="timerProgressCircle"
               class="ring-progress"
@@ -132,7 +137,7 @@
               type="text"
               id="taskInput"
               class="task-input"
-              placeholder="Enter mission directive (e.g., Review Quantum Notes)..."
+              placeholder="Enter mission directive..."
               maxlength="120"
               aria-label="New task description"
               required
