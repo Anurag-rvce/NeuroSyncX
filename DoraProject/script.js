@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ---------- MindSync Focus Timer ----------
   const timerDisplay = document.getElementById("timerDisplay");
+  const focusZonePanel = document.querySelector(".focus-zone");
   const timerStatusBadge = document.getElementById("timerStatusBadge");
   const sessionLabel = document.getElementById("sessionLabel");
   const progressCircle = document.getElementById("timerProgressCircle");
@@ -104,6 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     isRunning = true;
+    focusZonePanel?.classList.add("is-syncing");
     startFocusBtn.disabled = true;
     pauseFocusBtn.disabled = false;
     setTimerStatus("active", "SYNCING");
@@ -116,6 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
         clearInterval(timerInterval);
         timerInterval = null;
         isRunning = false;
+        focusZonePanel?.classList.remove("is-syncing");
         startFocusBtn.disabled = false;
         pauseFocusBtn.disabled = true;
         setTimerStatus("complete", "COMPLETE");
@@ -133,6 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
     clearInterval(timerInterval);
     timerInterval = null;
     isRunning = false;
+    focusZonePanel?.classList.remove("is-syncing");
     startFocusBtn.disabled = false;
     pauseFocusBtn.disabled = true;
     setTimerStatus("paused", "PAUSED");
@@ -142,6 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
     clearInterval(timerInterval);
     timerInterval = null;
     isRunning = false;
+    focusZonePanel?.classList.remove("is-syncing");
     totalSeconds = selectedMinutes * 60;
     remainingSeconds = totalSeconds;
     startFocusBtn.disabled = false;
