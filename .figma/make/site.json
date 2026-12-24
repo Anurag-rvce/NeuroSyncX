@@ -1,0 +1,10 @@
+{
+  "description": "Helps students stay focused and manage daily tasks with customizable focus timers, task tracking, and progress insights in one productivity dashboard.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
