@@ -1,0 +1,4 @@
+{
+  "installOn": ["make-app/package.json", "make-app/pnpm-lock.yaml"],
+  "restartOn": []
+}
